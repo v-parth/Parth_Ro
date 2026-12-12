@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Parth Aquaguard Service | Invoice Generator</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="appbar">
+  <div class="brand"><img src="logo.png" alt="Parth Aquaguard logo"><div><b>PARTH AQUAGUARD SERVICE</b><small>Invoice Generator</small></div></div>
+</header>
+<main class="app">
+<section class="form-panel">
+  <h1>Create Bill / Service Invoice</h1>
+  <p class="muted">Fill in the details. The invoice preview, subtotal, grand total and amount in words update automatically.</p>
+
+  <div class="fixed-business-data" aria-hidden="true">
+    <input id="businessName" value="PARTH AQUAGUARD SERVICE">
+    <input id="businessMobile" value="(M) 98256 95056">
+    <input id="businessAddress" value="Plot No. 29, Jagdamba Park, Nr. Santram Society, Gopi-Akshar Farm Road, Anand.">
+    <input id="businessServices" value="Service: Electronic R.O. Water Purification Systems">
+  </div>
+
+  <h2>Customer & invoice details</h2>
+  <div class="fields two">
+    <label class="full">Customer name<input id="customerName" placeholder="Enter customer name"></label>
+    <label class="full">Customer address<textarea id="customerAddress" rows="2" placeholder="Enter customer address"></textarea></label>
+    <label>Tel / Mobile No.<input id="customerPhone" placeholder="Enter mobile number"></label>
+    <label>Invoice number<input id="invoiceNo" placeholder="Enter invoice number"></label>
+    <label>Date<input id="invoiceDate" type="date"></label>
+    <label>R.O. Model<input id="roModel" placeholder="Enter R.O. model"></label>
+  </div>
+  <div class="bill-types">
+    <span>Bill type:</span>
+    <label><input type="checkbox" id="typeParts" checked> Parts/Service</label>
+    <label><input type="checkbox" id="typeAMC"> AMC Contract</label>
+  </div>
+
+  <h2>Invoice items</h2>
+  <div id="itemEditors"></div>
+  <button type="button" class="secondary full-btn" id="addRow">+ Add item row</button>
+
+  <h2>Payment & totals</h2>
+  <div class="fields two">
+    <label>Service / Labour charge (₹)<input id="labour" type="number" min="0" step="0.01" value="0"></label>
+    <label>Payment mode
+      <select id="paymentMode"><option value="">Select payment mode</option><option>Cash</option><option>UPI / Online</option><option>Cheque / D.D.</option></select>
+    </label>
+    <label class="full">Payment / Cheque No.<input id="paymentRef" placeholder="Enter payment reference"></label>
+    <label class="full">Bank / Ref. Details<input id="bankDetails" placeholder="Enter bank or reference details"></label>
+    <label>Date<input id="paymentDate" type="date"></label>
+  </div>
+  <div class="totals">
+    <div><span>Sub total</span><b id="formSubtotal">₹0.00</b></div>
+    <div><span>Service / Labour</span><b id="formLabour">₹0.00</b></div>
+    <div class="grand"><span>Grand total</span><b id="formGrand">₹0.00</b></div>
+    <div class="words"><span>Amount in words</span><b id="formWords">Rupees Zero Only</b></div>
+  </div>
+
+  <h2>Terms & conditions</h2>
+  <label>Terms text<textarea id="terms" rows="5">• એક વર્ષમાં ચાર સર્વિસની ફ્રી સર્વિસ આપવામાં આવશે.
+• આ કોમ્પોનેન્ટમાં કોઈ તૂટફૂટ કે નુકસાન હશે અથવા બહારથી આવશે.
+• કોમ્પોનેન્ટ ખોલી, ફિટ અને સર્વિસ, ફિટિંગ વગેરેનું ચાર્જ જરૂરી રહેશે.
+• ગ્રાહકને જાણ કર્યા પછી મશીનનું કામ કરવામાં આવશે.
+• રવિવાર તથા જાહેર રજાના દિવસે સર્વિસ નહીં.</textarea></label>
+  <label class="full">Payment terms<input id="paymentTerms" value="100% payment against delivery / service completion, Subject to Anand Jurisdiction."></label>
+
+  <div class="fields two signature-inputs">
+    <label>Customer signature label<input id="customerSignLabel" value="Customer's Signature & Seal"></label>
+    <label>Authorised signature label<input id="authorisedSignLabel" value="Authorised Signatory"></label>
+  </div>
+  <div class="actions">
+    <button type="button" id="printBtn">Download / Print PDF</button>
+    <button type="button" class="secondary" id="resetBtn">Reset form</button>
+  </div>
+</section>
+
+<section class="preview-wrap">
+  <div class="preview-caption">LIVE A4 INVOICE PREVIEW</div>
+  <article id="invoice" class="invoice">
+    <header class="invoice-header">
+      <img src="logo.png" alt="Parth Aquaguard Service logo">
+      <div class="business-head">
+        <h1 id="pBusinessName">PARTH AQUAGUARD SERVICE</h1>
+        <p id="pBusinessAddress"></p>
+        <p><b>Mobile:</b> <span id="pBusinessMobile"></span> &nbsp;|&nbsp; <span id="pBusinessServices"></span></p>
+      </div>
+    </header>
+    <div class="invoice-title">BILL / SERVICE INVOICE</div>
+    <section class="customer-block">
+      <div class="customer-info">
+        <b>TO (CUSTOMER DETAILS):</b>
+        <p><strong>Name:</strong> <span id="pCustomerName"></span></p>
+        <p><strong>Address:</strong></p><div id="pCustomerAddress" class="address-lines"></div>
+        <p class="phone-line"><strong>Tel / Mobile No.:</strong> <span id="pCustomerPhone"></span></p>
+      </div>
+      <div class="invoice-info">
+        <div><b>INVOICE NO.:</b><span>AQUA / <strong id="pInvoiceNo"></strong> / 27-28</span></div>
+        <div><b>DATE:</b><span id="pInvoiceDate"></span></div>
+        <div><b>R.O. MODEL:</b><span id="pRoModel"></span></div>
+        <div><b>BILL TYPE:</b><span id="pBillType"></span></div>
+      </div>
+    </section>
+    <table class="invoice-table">
+      <thead><tr><th class="sn">SR.<br>NO.</th><th>DESCRIPTION (SPARE PARTS / SERVICE / AMC)</th><th class="qty">QTY</th><th class="rate">RATE (RS.)</th><th class="amount">AMOUNT<br>(RS.)</th></tr></thead>
+      <tbody id="pRows"></tbody>
+      <tfoot>
+        <tr><td colspan="3" rowspan="2" class="words-cell"><b>Amount in Words (Rupees):</b><p id="pWords"></p></td><th>Sub Total (Rs.)</th><td id="pSubtotal">0.00</td></tr>
+        <tr><th>Service / Labour Charge</th><td id="pLabour">0.00</td></tr>
+        <tr class="grand-row"><td colspan="3"></td><th>GRAND TOTAL (RS.)</th><td id="pGrand">0.00</td></tr>
+      </tfoot>
+    </table>
+    <section class="payment-preview">
+      <div><b>Payment Mode:</b> <span id="pPaymentMode"></span><br><b>No.:</b> <span id="pPaymentRef"></span><br><b>Bank / Ref. Details:</b> <span id="pBankDetails"></span></div>
+      <div><b>Date:</b> <span id="pPaymentDate"></span></div>
+    </section>
+    <section class="terms-preview">
+      <b>વિશેષ શરતો (Terms &amp; Conditions):</b>
+      <div id="pTerms" class="terms-text"></div>
+      <b>Payment Terms:</b> <span id="pPaymentTerms"></span>
+    </section>
+    <footer class="signatures">
+      <div><span id="pCustomerSignLabel">Customer's Signature &amp; Seal</span></div>
+      <div><b>For, <span id="pSignBusiness">PARTH AQUAGUARD SERVICE</span></b><span id="pAuthorisedSignLabel">Authorised Signatory</span></div>
+    </footer>
+  </article>
+</section>
+</main>
+<script src="script.js"></script>
+</body>
+</html>

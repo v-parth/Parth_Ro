@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Parth Aquaguard Service | Quotation Generator</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="app-header">
+  <img src="logo.png" alt="Parth Aquaguard Service logo">
+  <div><h1>PARTH AQUAGUARD SERVICE</h1><p>Pure Water · Healthy Life</p></div>
+</header>
+<main class="layout">
+  <section class="form-panel">
+    <h2>Create Quotation</h2>
+    <p class="hint">Enter the details below. The quotation preview and totals update automatically.</p>
+    <div class="section-title">Customer & quotation details</div>
+    <div class="grid">
+      <label class="wide">To / Customer name<textarea id="customer" rows="2">Anand Homeopathy Medical College &amp; Research Institute&#10;Anand.</textarea></label>
+      <label>Quotation No.<input id="quoteNo" value="AQUA / 27 / 23-24"></label>
+      <label>Date<input id="quoteDate" type="date" value="2025-03-25"></label>
+      <label class="wide">Enquiry / subject line<input id="subject" value="We have pleasure in submitting our quotation against verbal enquiry for Electronic R.O. Water Machine."></label>
+    </div>
+    <div class="section-title">Quotation items</div>
+    <div class="product-entry">
+      <h3>Add / Save Product</h3>
+      <div class="item-fields">
+        <label class="wide">Item name<input id="itemName" type="text" placeholder="Enter product / service name"></label>
+        <label>Quantity<input id="itemQty" type="number" min="1" step="1" value="1"></label>
+        <label>Basic price (₹)<input id="itemBasic" type="number" min="0" step="0.01" placeholder="Enter basic price"></label>
+        <label>Discount amount (₹)<input id="itemDiscount" type="number" min="0" step="0.01" value="0" placeholder="Enter discount amount"></label>
+        <label>Special offer price (₹)<input id="itemOffer" type="text" readonly value="0.00"></label>
+        <label class="wide">Extra description / labour (optional)<input id="itemService" type="text" placeholder="e.g. Service charge / Labour"></label>
+      </div>
+      <div class="entry-actions"><button type="button" id="saveItem">+ Save Item</button><button type="button" class="secondary" id="addItem">+ Add Item to Quotation</button><button type="button" class="secondary" id="clearEntry">Clear</button></div>
+      <p class="small-note">Enter a product once and click Save Item. Saved products appear below and can be added to the quotation whenever needed.</p>
+    </div>
+    <div class="section-title">Saved items</div><div id="savedItems" class="saved-items"></div>
+    <div class="section-title">Items in this quotation</div><div id="itemsForm" class="quotation-items-list"></div>
+    <div class="grid totals-input">
+      
+      <label>Terms & Conditions<textarea id="terms" rows="2">100 % payment against order</textarea></label>
+    </div>
+    <div class="total-card">
+      <div><span>Basic total</span><b id="basicTotal">₹0.00</b></div>
+      <div><span>Total discount</span><b id="itemDiscountTotal">₹0.00</b></div>
+      <div class="grand"><span>Grand total</span><b id="grandTotal">₹0.00</b></div>
+    </div>
+    <div class="actions">
+      <button type="button" id="download">Download / Print PDF</button>
+      <button type="button" class="secondary" id="reset">Reset</button>
+    </div>
+  </section>
+
+  <section class="preview-panel">
+    <div class="preview-label">A4 QUOTATION PREVIEW</div>
+    <article id="paper" class="paper">
+      <div class="paper-border">
+        <div class="paper-head">
+          <img src="logo.png" alt="Parth Aquaguard Service">
+          <h1>QUOTATION</h1>
+        </div>
+        <div class="top-details">
+          <div><b>To,</b><div id="pCustomer" class="preserve"></div></div>
+          <div class="quote-no"><span>QUOTATION NO:</span><b id="pQuoteNo"></b></div>
+          <div class="quote-date"><span>DATE:</span><b id="pDate"></b></div>
+        </div>
+        <div class="subject" id="pSubject"></div>
+        <table class="items-table">
+          <thead><tr>
+      <th class="sr">SR. NO</th><th class="description">DISCRIPTION</th>
+      <th class="qty">QTY</th><th class="price">BASIC PRICE<br>(RS.)</th>
+      <th class="offer">SPECIAL OFFER<br>PRICE (RS.)</th>
+    </tr></thead>
+    <tbody id="pItems"></tbody>
+    <tfoot><tr><td colspan="3"></td><th>TOTAL</th><td id="pGrand">900</td></tr></tfoot>
+        </table>
+        <div class="terms-block"><b>Terms &amp; Conditions :</b><div id="pTerms" class="preserve"></div></div>
+        <div class="signature"><b>PARTH AQUAGUARD SERVICE</b><br><br><b>HASMUKHBHAI VAGHELA</b><br><b>M: +91 9825695056</b></div>
+      </div>
+    </article>
+  </section>
+</main>
+<script src="script.js"></script>
+</body>
+</html>
