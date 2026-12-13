@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Parth Aquaguard Service Contract Generator</title>
+<meta name="claude:search" content="A split-screen contract generator for Parth Aquaguard Service. Fill in a form on the left and a live A4 service contract preview updates on the right, with amount in words, logo upload and watermark, and Gujarati terms. Resembles an invoice or receipt maker.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Gujarati:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app">
+<div class="form">
+ <h1>Contract Generator</h1>
+ <label>Service Provider Name</label><input id="sp" value="Parth Aquaguard Service">
+ <label>Contract Date</label><input id="cd" type="date">
+ <label>Customer Name</label><input id="cn">
+ <label>Customer Address (2 lines)</label><input id="a1" placeholder="Line 1"><input id="a2" value="Anand." style="margin-top:6px">
+ <label>Telephone / Mobile No.</label><input id="tel">
+ <label>Water Purifier Model</label><input id="mod">
+ <label>Expiry Date (DD / MM / YYYY)</label><input id="exp" type="date">
+ <label>Contract Form No.</label><input id="cf">
+ <label>Received Amount in Rs.</label><input id="amt" type="number" min="0" placeholder="e.g. 3500">
+ <div class="row"><div><label>Payment Mode</label><select id="pm"><option>Cash</option><option>Cheque No.</option><option>D.D. No.</option></select></div><div><label>Cheque / D.D. No.</label><input id="pn"></div></div>
+ <label>Payment Dated</label><input id="pd" type="date">
+ <label>Drawn On (Bank Name)</label><input id="bk">
+ <div class="row"><div><label>Valid From</label><input id="vf" type="date"></div><div><label>Valid To</label><input id="vt" type="date"></div></div>
+ <label>Customer Acceptance Date</label><input id="ad" type="date">
+ <div class="btns"><button id="pr">Print Contract</button><button id="pdf">Download as PDF</button><button class="sec" id="rs">Reset Form</button></div>
+ <p class="note">Print Contract opens the print dialog; Download as PDF saves an A4 PDF of the contract only.</p>
+</div>
+<div class="prev"><div id="wrap">
+<div id="paper">
+ <img class="wm" id="wm" src="logo.png" alt="">
+ <div class="hd"><img id="lo" src="logo.png" alt="AP"><div class="t"><h2>PARTH AQUAGUARD SERVICE</h2><p>Plot No. 29, Jagdamba Park, Nr. Santram Society, Gopi-Akshar Farm Road, Anand. · (M) 98256 95056</p></div></div>
+ <div class="c">
+ <div class="top"><div>SERVICE PROVIDER NAME : <span class="u" style="min-width:60mm" id="o_sp"></span></div><div>DATE : <span class="u" id="o_cd"></span></div></div>
+ <div class="ttl">SERVICE CONTRACT</div>
+ <div class="grid"><div class="l">
+  <p>NAME : <span class="u" style="min-width:70mm" id="o_cn"></span></p>
+  <p>ADD : <span class="u" style="min-width:70mm" id="o_a1"></span></p>
+  <p><span class="u" style="min-width:82mm" id="o_a2"></span></p>
+  <p>TEL. NO. : <span class="u" style="min-width:62mm" id="o_tel"></span></p></div>
+  <div><p>MODEL : <span class="u" id="o_mod"></span></p><p>EXP. DATE : <span class="u" id="o_exp"></span></p><p>CONTRACT FORM : <span class="u" id="o_cf"></span></p></div></div>
+ <h3>CONTRACT</h3>
+ <p>Received with thanks the sum of Rs. <span class="u" id="o_amt"></span></p>
+ <p>(Rupees <span class="u" style="min-width:120mm" id="o_w"></span>)</p>
+ <p>vide <span id="o_pm">cash</span> <span class="u" style="min-width:45mm" id="o_pn"></span> Dated <span class="u" id="o_pd"></span></p>
+ <p>Drawn on <span class="u" style="min-width:120mm" id="o_bk"></span></p>
+ <p>Being the service contract amount for the Parth Aquaguard Service Water Purification System.</p>
+ <p>This service contract will be valid for the period from <span class="u" id="o_vf"></span> to <span class="u" id="o_vt"></span></p>
+ <div class="sig"><div><b>Parth Aquaguard Services</b><br><br><b>Authorised Signatory</b></div>
+  <div style="text-align:right;max-width:105mm"><b><i>Customer's Acceptance</i></b><div style="font-size:12px">I/We agree to the terms and conditions of Parth Aquaguard Service Contract mentioned hereunder.</div></div></div>
+ <div class="line"></div>
+ <div class="top" style="margin-top:0"><div>Date : <span class="u" id="o_ad"></span></div><div>Signature of the customer along with official seal</div></div>
+ </div>
+ <div class="ft">
+  <p>• એક વર્ષમાં દર ત્રણ મહિને કુલ ચાર (૪) સર્વિસ મળશે.</p>
+  <p>• આ કોન્ટ્રાક્ટમાં બોડી તેમજ ટેન્ક સિવાયના દરેક પાર્ટ્સ આવરી લેવામાં આવશે.</p>
+  <p>• કોન્ટ્રાક્ટમાં બોડી, કવર અને આર.ઓ. ફીટીંગ તેમજ ફીટીંગ માટે જરૂરી એસેસરીઝનો ચાર્જ અલગ લાગુ પડશે.</p>
+  <p>• આર.ઓ પ્લસ યુ.વી. મોડેલમાં યુ.વી. લેમ્પ તેમજ તેની સર્કિટનો ચાર્જ અલગથી લાગુ પડશે.</p>
+  <p>• રવિવાર તથા જાહેર રજાના દિવસે રજા રહેશે.</p>
+ </div>
+</div></div></div>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
